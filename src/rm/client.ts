@@ -634,11 +634,17 @@ export async function searchTransactions(
         order: "reverse:date",
         accountIds,
         transactionCategoryIds: [],
+        // The web app now also sends the amount filters (unused here) and showTags;
+        // without them the persisted query answers "An error occurred" (2026-12-21).
+        eqAmount: null,
+        ltAmount: null,
+        gteAmount: null,
         gteDate,
         ltDate: null,
         cursor,
         pageSize: 200,
         metaCategory: null,
+        showTags: false,
       },
     });
 
